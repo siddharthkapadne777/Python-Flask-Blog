@@ -1,0 +1,215 @@
+{% extends "layout.html" %} {% block head %}
+
+<style>
+  @import url("https://fonts.googleapis.com/css2?family=Acme&family=Archivo+Black&family=Caveat:wght@400..700&family=Concert+One&family=Lexend:wght@100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Winky+Rough:ital,wght@0,300..900;1,300..900&display=swap");
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  :root {
+    --color-text-second: #606c38;
+    --color-secondary: #283618;
+    --color-primary: #fefae0;
+    --color-button-bg-primary: #dda15e;
+    --color-button-bg-secondary: #bc6c25;
+    --color-brown: #7c3030;
+    --font1: "Winky Rough", sans-serif;
+    --font2: "Archivo Black", sans-serif;
+    --font3: "Caveat", cursive;
+    --font4: "Lexend", sans-serif;
+    --font5: "Acme", sans-serif;
+    --font6: "Concert One", sans-serif;
+    --font7: "Poppins", sans-serif;
+  }
+
+  h1 {
+    font-family: var(--font1);
+    color: var(--color-secondary);
+  }
+
+  table {
+    width: 50vw;
+    height: auto;
+    border-collapse: collapse;
+  }
+
+  th,
+  td {
+    padding: 10px;
+    border-top: 2px solid black;
+    text-align: left;
+    font-family: var(--font4);
+  }
+
+  .btn-edit {
+    width: 60px;
+    padding: 5px;
+    background-color: #4169e1;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-family: var(--font1);
+    font-weight: bold;
+    font-size: 1rem;
+    cursor: pointer;
+  }
+
+  .btn-edit:hover {
+    background-color: #3656b8;
+  }
+
+  .btn-delete {
+    width: 60px;
+    padding: 5px;
+    background-color: #dc143c;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-family: var(--font1);
+    font-weight: bold;
+    font-size: 1rem;
+    cursor: pointer;
+  }
+
+  .btn-delete:hover {
+    background-color: #be1335;
+  }
+
+  .btn-basic-actions {
+    padding: 10px;
+    background-color: var(--color-button-bg-primary);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-family: var(--font1);
+    font-weight: bold;
+    font-size: 1rem;
+    cursor: pointer;
+  }
+
+  .btn-basic-actions:hover {
+    background-color: var(--color-button-bg-secondary);
+  }
+
+  .basic-actions-btn-container {
+    display: flex;
+    gap: 20px;
+  }
+
+  .scrollable {
+    max-width: 100px;
+    white-space: nowrap;
+    overflow-x: auto;
+    position: relative;
+  }
+
+  .scrollable::-webkit-scrollbar {
+    display: none;
+  }
+
+  #uploader-form{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+  }
+
+  #uploader-form input[type="file"]{
+    width: 200px;
+  }
+
+  
+
+  @media (max-width: 1100px) {
+    table {
+      width: 70vw;
+    }
+  }
+
+  @media (max-width: 768px) {
+    table {
+      width: 90vw;
+    }
+  }
+
+  @media (max-width: 481px) {
+    .scrollable {
+      max-width: 80px;
+    }
+    th,
+    td {
+      padding: 5px;
+      font-size: 12px;
+    }
+
+    .btn-edit {
+      width: 50px;
+      padding: 3px;
+      font-weight: bold;
+      font-size: 12px;
+    }
+
+    .btn-delete {
+      width: 50px;
+      padding: 3px;
+      font-weight: bold;
+      font-size: 12px;
+    }
+  }
+</style>
+
+{% endblock %} {% block header %}
+<h1>Admin Panel</h1>
+<p>Manage Your Posts And Change Them</p>
+{% endblock %} {% block body %}
+
+<main>
+  <h1>Basic Actions</h1>
+  <div class="basic-actions-btn-container">
+    <a href="/edit/0"
+      ><button class="btn-basic-actions">Add A New Post</button></a
+    >
+    <a href="/logout"><button class="btn-basic-actions">Logout</button></a>
+  </div>
+  <div class="line"></div>
+
+  <h1>Upload A File</h1>
+  <form id="uploader-form" action="/uploader" method="post" enctype="multipart/form-data">
+    <input type="file" name="file" />
+    <input class="btn-basic-actions" type="submit" value="submit" />
+  </form>
+  <div class="line"></div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Sno</th>
+        <th>Title</th>
+        <th>Date</th>
+        <th>Edit</th>
+        <th>Delete</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for post in posts %}
+      <tr>
+        <td>{{post.id}}</td>
+        <td class="scrollable">{{post.title}}</td>
+        <td class="scrollable">{{post.date}}</td>
+        <td>
+          <a href="/edit/{{post.id}}"><button class="btn-edit">Edit</button></a>
+        </td>
+        <td>
+          <a href="/delete/{{post.id}}"
+            ><button class="btn-delete">Delete</button></a
+          >
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</main>
+{% endblock %}

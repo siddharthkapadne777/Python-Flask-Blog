@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Panel</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Acme&family=Archivo+Black&family=Caveat:wght@400..700&family=Concert+One&family=Lexend:wght@100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Winky+Rough:ital,wght@0,300..900;1,300..900&display=swap");
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        --color-text-second: #606c38;
+        --color-secondary: #283618;
+        --color-primary: #fefae0;
+        --color-button-bg-primary: #dda15e;
+        --color-button-bg-secondary: #bc6c25;
+        --color-brown: #7c3030;
+        --font1: "Winky Rough", sans-serif;
+        --font2: "Archivo Black", sans-serif;
+        --font3: "Caveat", cursive;
+        --font4: "Lexend", sans-serif;
+        --font5: "Acme", sans-serif;
+        --font6: "Concert One", sans-serif;
+        --font7: "Poppins", sans-serif;
+      }
+
+      body {
+        background-color: rgb(255, 255, 255);
+      }
+
+      main {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        width: 100vw;
+        height: 100vh;
+        justify-content: center;
+        align-items: center;
+      }
+
+      #form-container {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 20px;
+        padding: 20px;
+        border-radius: 5px;
+        box-shadow: 0px 2px 4px 0px rgba(0, 0, 0, 0.1);
+      }
+
+      h2 {
+        font-family: var(--font4);
+      }
+
+      form {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 20px;
+        align-items: center;
+        width: 300px;
+      }
+
+      input {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid rgb(205, 205, 205);
+      }
+
+      #checkbox-container {
+        display: flex;
+        gap: 5px;
+        font-weight: bold;
+      }
+
+      #checkbox-container input {
+        width: initial;
+      }
+
+      #email-password-container {
+        display: flex;
+        flex-direction: column;
+        width: 300px;
+      }
+
+      #email-password-container input {
+        outline: 1px solid #cdcdcd;
+        margin: 0;
+        padding: 10px;
+        box-sizing: border-box;
+      }
+
+      #email-password-container input:first-child {
+        border-top-left-radius: 5px;
+        border-top-right-radius: 5px;
+      }
+
+      #email-password-container input:last-child {
+        border-bottom-left-radius: 5px;
+        border-bottom-right-radius: 5px;
+      }
+
+      #email-password-container input:focus {
+        box-shadow: 0 0 0 3px #24a0ed1f;
+        border-color: #24a0ed;
+        position: relative;
+        z-index: 100;
+      }
+
+      input[type="submit"] {
+        background-color: #24a0ed;
+        color: white;
+        font-weight: bold;
+        font-family: var(--font1);
+        font-size: 1rem;
+        border-radius: 5px;
+        transition: all 0.5s ease, border 0s;
+        outline: 0px dashed #24a0ed;
+        cursor: pointer;
+        border: none;
+      }
+
+      input[type="submit"]:hover {
+        box-shadow: inset 300px 0px 0px white;
+        color: #24a0ed;
+        outline: 2px dashed #24a0ed;
+        outline-offset: 3px;
+      }
+
+      label {
+        font-family: var(--font3);
+      }
+
+      p {
+        color: #cdcdcd;
+        font-family: var(--font4);
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div id="form-container">
+        <h2>Admin Login</h2>
+        <form action="/dashboard" method="post">
+          <div id="email-password-container">
+            <input type="text" placeholder="User Name" name="user-name" required />
+            <input type="password" placeholder="Password" name="password" required />
+          </div>
+          <div id="checkbox-container">
+            <input id="remember-me" type="checkbox" />
+            <label for="remember-me">Remember Me</label>
+          </div>
+          <input type="submit" value="Sign in" />
+          <p>&copy; Open Journal 2025</p>
+        </form>
+      </div>
+    </main>
+  </body>
+</html>

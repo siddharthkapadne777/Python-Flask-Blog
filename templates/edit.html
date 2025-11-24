@@ -1,0 +1,284 @@
+{% extends "layout.html" %} {% block head %}
+<style>
+  @import url("https://fonts.googleapis.com/css2?family=Acme&family=Archivo+Black&family=Caveat:wght@400..700&family=Concert+One&family=Lexend:wght@100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Winky+Rough:ital,wght@0,300..900;1,300..900&display=swap");
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  :root {
+    --color-text-second: #606c38;
+    --color-secondary: #283618;
+    --color-primary: #fefae0;
+    --color-button-bg-primary: #dda15e;
+    --color-button-bg-secondary: #bc6c25;
+    --color-brown: #7c3030;
+    --font1: "Winky Rough", sans-serif;
+    --font2: "Archivo Black", sans-serif;
+    --font3: "Caveat", cursive;
+    --font4: "Lexend", sans-serif;
+    --font5: "Acme", sans-serif;
+    --font6: "Concert One", sans-serif;
+    --font7: "Poppins", sans-serif;
+  }
+
+  header {
+    height: 80vh;
+    width: 100vw;
+    background: url("../static/Images/contact bg.jpg") rgba(0, 0, 0, 0.7);
+    background-blend-mode: darken;
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .add-container {
+    max-width: 50vw;
+    margin-top: 50px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .add-container form {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .input-container {
+    position: relative;
+    padding: 20px 0px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+
+  .add-container label {
+    margin-top: 10px;
+    margin-bottom: 5px;
+    font-size: 23px;
+    font-family: var(--font3);
+    transition: all 0.3s ease-out;
+    position: absolute;
+    left: 0px;
+    top: 20px;
+  }
+
+  .add-container input,
+  .add-container textarea {
+    max-width: 100%;
+    max-height: 50vh;
+    font-size: 16px;
+    margin: 10px 0px;
+    transition: all 0.3s ease-out;
+    border: none;
+    background-color: transparent;
+  }
+
+  .add-container input:focus,
+  .add-container textarea:focus {
+    outline: none;
+  }
+
+  .focused label {
+    transform: translateY(-100%);
+    font-size: 16px;
+    color: var(--color-button-bg-secondary);
+  }
+
+  .blurred label {
+    transform: translateY(0%);
+    font-size: 23px;
+    color: var(--color-text-second);
+  }
+
+  .input-container:focus-within .line {
+    background-color: var(--color-button-bg-secondary);
+  }
+
+  .add-container button {
+    margin-top: 20px;
+    padding: 10px;
+    background-color: var(--color-button-bg-primary);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s ease-in;
+  }
+
+  .add-container button:hover {
+    background-color: var(--color-button-bg-secondary);
+  }
+
+  @media (max-width: 1100px) {
+    .add-container {
+      max-width: 70vw;
+    }
+
+    .line,
+    .btn-container {
+      width: 70vw;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .add-container {
+      max-width: 90vw;
+    }
+
+    .line,
+    .btn-container {
+      width: 90vw;
+    }
+
+    .footer-line {
+      width: 100vw;
+    }
+  }
+
+  .btn-basic-actions {
+    padding: 10px;
+    background-color: var(--color-button-bg-primary);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-family: var(--font1);
+    font-weight: bold;
+    font-size: 1rem;
+    cursor: pointer;
+  }
+
+  .btn-basic-actions:hover {
+    background-color: var(--color-button-bg-secondary);
+  }
+
+  main{
+    position: relative;
+  }
+
+  #link-to-dashboard{
+    display: block;
+    position: absolute;
+    right: 20px;
+    top: 0px;
+  }
+</style>
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    document.getElementById("add-form").reset();
+    const inputs = document.querySelectorAll(
+      ".add-container input, .add-container textarea"
+    );
+
+    inputs.forEach((input) => {
+      // Check if input has a value on page load (pre-filled from database)
+      if (input.value !== "") {
+        input.parentNode.classList.add("focused");
+      }
+
+      input.addEventListener("focus", () => {
+        input.parentNode.classList.add("focused");
+      });
+
+      input.addEventListener("blur", () => {
+        if (input.value === "") {
+          input.parentNode.classList.remove("focused");
+        }
+      });
+    });
+  });
+</script>
+{% endblock %} {% block header %} {% if not post.id %}
+<h1>Add</h1>
+<p>Adding your new post</p>
+{% else %}
+<h1>Edit</h1>
+<p>Editing your Post</p>
+{% endif %} {% endblock %} {% block body %}
+
+<main>
+  <a id="link-to-dashboard" href="/dashboard"><button class="btn-basic-actions">Dashboard</button></a>
+  <div class="add-container">
+    <form id="add-form" action="/edit/{{post.id}}" method="post">
+      <div class="input-container">
+        <input
+          type="text"
+          id="title"
+          name="title"
+          value="{{post.title}}"
+          required
+        />
+        <label for="title">Title</label>
+        <div class="line"></div>
+      </div>
+      <div class="input-container">
+        <input
+          type="text"
+          id="tagline"
+          name="tagline"
+          value="{{post.tagline}}"
+          required
+        />
+        <label for="tagline">Tagline</label>
+        <div class="line"></div>
+      </div>
+      <div class="input-container">
+        <input
+          type="text"
+          id="slug"
+          name="slug"
+          value="{{post.slug}}"
+          required
+        />
+        <label for="slug">Slug</label>
+        <div class="line"></div>
+      </div>
+      <div class="input-container">
+        <textarea id="content" name="content" rows="5" required>
+{{post.content}}</textarea
+        >
+        <label for="content">Content</label>
+        <div class="line"></div>
+      </div>
+      <div class="input-container">
+        <input
+          type="text"
+          id="img_file"
+          name="img_file"
+          value="{{post.img_file}}"
+          required
+        />
+        <label for="img_file">Image File</label>
+        <div class="line"></div>
+      </div>
+
+      <button type="submit">Submit</button>
+    </form>
+  </div>
+</main>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    document
+      .querySelectorAll(".input-container label[for]")
+      .forEach(function (label) {
+        label.addEventListener("mousedown", function (e) {
+          // Prevent default so we can call focus immediately on mousedown
+          // (we still call focus manually below).
+          e.preventDefault();
+          var id = label.getAttribute("for");
+          var input = document.getElementById(id);
+          if (input) input.focus();
+        });
+      });
+  });
+</script>
+
+{% endblock %}

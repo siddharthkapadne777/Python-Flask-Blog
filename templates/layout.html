@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="{{url_for('static',filename='style.css')}}" />
+    <title>Open Journal</title>
+    {% block head %}{% endblock %}
+  </head>
+  <body>
+    <header>
+      <nav>
+        <span>
+          <img
+            src="{{ url_for('static', filename='Images/svg/logo/logo.svg') }}"
+            alt=""
+          />
+          <ul>
+            <li>
+              <a href="/"
+                ><svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  class="nav-icon"
+                >
+                  <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" />
+                  <path
+                    d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"
+                  /></svg
+              ></a>
+            </li>
+            <li>
+              <a href="/about"
+                ><svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  class="nav-icon"
+                >
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+                  <path d="M12 17h.01" /></svg
+              ></a>
+            </li>
+            <li>
+              <a href="/contact"
+                ><svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  class="nav-icon"
+                >
+                  <path
+                    d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"
+                  /></svg
+              ></a>
+            </li>
+          </ul>
+        </span>
+      </nav>
+      <div>{% block header %}{% endblock %}</div>
+    </header>
+
+    {% block body %}{% endblock %}
+
+    <hr class="footer-line" />
+    <footer>
+      <div>
+        <a href="{{parameters['twitter_url']}}" target="_blank">
+          <img
+            src="{{url_for('static', filename = '../static/Images/social media icons/twitter.png')}}"
+            alt=""
+          />
+        </a>
+        <a href="{{parameters['facebook_url']}}" target="_blank">
+          <img
+            src="{{url_for('static', filename = '../static/Images/social media icons/facebook.png')}}"
+            alt=""
+          />
+        </a>
+        <a href="{{parameters['github_url']}}" target="_blank">
+          <img
+            src="{{url_for('static', filename = '../static/Images/social media icons/github.png')}}"
+            alt=""
+          />
+        </a>
+      </div>
+      <p>Copyright © Open Journal 2025</p>
+    </footer>
+  </body>
+</html>

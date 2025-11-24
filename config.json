@@ -1,0 +1,17 @@
+{
+    "parameters": {
+        "local_server": "True",
+        "local_uri": "mysql://root:@localhost/open journal",
+        "production_uri": "mysql://root:@prodserver/open_journal",
+        "twitter_url": "https://x.com/SiddharthK_777",
+        "facebook_url": "https://www.facebook.com/share/14N5rhkqfK6/",
+        "github_url": "https://github.com/siddharthkapadne777",
+        "gmail_user": "email here",
+        "gmail_password": "app password here",
+        "about_text": "I am Siddharth Kapadne, a passionate blogger and tech enthusiast. Welcome to my blog where I share insights on technology, programming, and personal growth. Join me on this journey of exploration and learning!",
+        "no_of_posts": 2,
+        "admin_user": "siddharthKapadne",
+        "admin_password": "siddharthKapadne777",
+        "upload_location": "C:\\Users\\HP\\Desktop\\Upload Folder"
+    }
+}

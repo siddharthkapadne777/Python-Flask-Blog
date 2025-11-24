@@ -1,0 +1,44 @@
+{% extends "layout.html" %} {% block header %}
+<h1>Open Journal</h1>
+<p>Where ideas find their voice.</p>
+{% endblock %} {% block body %}
+
+<main>
+
+  <!-- Todo: fetch it using for loop from the database -->
+   {% for post in posts %}
+  <div class="blog-container">
+    <a href="/post/{{post.slug}}" class="blog">
+      <h2>{{ post.title }}</h2>
+      <p>{{ post.tagline or 'No tagline available' }}</p>
+    </a>
+    <a href="">
+      <p>{{post.date}}</p>
+    </a>
+    <div class="content">{{post.content[0:100]}}...</div>
+  </div>
+  <div class="line"></div>
+  {% endfor %}
+
+  <div class="btn-container">
+    <a href="{{prev}}">
+    <button>
+      <img
+        src="{{url_for('static', filename = '../static/Images/svg/backward_arrow.svg')}}"
+        alt=""
+      />
+      Older Posts
+    </button>
+  </a>
+    <a href="{{next}}">
+    <button>
+      Newer Posts
+      <img
+        src="{{url_for('static', filename = '../static/Images/svg/forward_arrow.svg')}}"
+        alt=""
+      />
+      </a>
+    </button>
+  </div>
+</main>
+{% endblock %}
